@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react'
 const page = () => {
     const [data,setData]=useState([])
     const [oneuser,setOneuser]=useState()
+    const [search,setSearch]=useState()
     // const navigate =useRouter()
    async function showdata(){
     const res=  await  fetch('http://localhost:3000/api/product')
@@ -25,6 +26,9 @@ const page = () => {
     })
     const res =await data.json()
     // console.log(res);
+
+        showdata()
+
     
     }
 
@@ -53,6 +57,12 @@ const page = () => {
         // navigate.push('/usershow')
         
     }
+    function usersearch(e){
+      e.preventDefault()
+      console.log(search);
+      
+      
+    }
     useEffect(()=>{
         showdata()
     console.log(oneuser);
@@ -63,6 +73,10 @@ const page = () => {
   return (
     <>
        <h1>user</h1>
+       <form onSubmit={usersearch}>
+        <input type='search'onChange={(e)=>setSearch(e.target.value)} />
+        <button>Search</button>
+       </form>
        <table>
         <tr>
           <th>name</th>

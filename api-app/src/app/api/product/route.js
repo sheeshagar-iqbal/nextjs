@@ -5,7 +5,8 @@ import usermodel from "@/app/lib/model/user"
 export async function GET() {
    try {
      await connectDb()
-     const data= await usermodel.find() 
+     const data= await usermodel.find()
+      
 
     return NextResponse.json({message:"db connected successfully",data})
    } catch (error) {
