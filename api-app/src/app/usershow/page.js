@@ -8,7 +8,7 @@ const page = () => {
     const [search,setSearch]=useState()
     // const navigate =useRouter()
    async function showdata(){
-    const res=  await  fetch('http://localhost:3000/api/product')
+    const res=  await  fetch(`http://localhost:3000/api/product?sort= {-1}`)
     const user= await res.json()
     console.log(user.data);
     const userinfo = user.data

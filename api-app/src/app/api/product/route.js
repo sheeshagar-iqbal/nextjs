@@ -2,10 +2,14 @@ import { connectDb } from "@/app/lib/db"
 import { NextResponse} from "next/server"
 import usermodel from "@/app/lib/model/user"
 
-export async function GET() {
+export async function GET(request) {
    try {
      await connectDb()
-     const data= await usermodel.find()
+     const {searchParams}= new URL(request.url)
+     const sortingvalue = searchParams.get("sort")
+     console.log(sortingvalue);
+     
+     const data= await usermodel.find().sort({"name":Number(sortingvalue)})
       
 
     return NextResponse.json({message:"db connected successfully",data})
