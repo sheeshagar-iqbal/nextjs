@@ -5,11 +5,12 @@ import usermodel from "@/app/lib/model/user"
 export async function GET(request) {
    try {
      await connectDb()
-     const {searchParams}= new URL(request.url)
-     const sortingvalue = searchParams.get("sort")
-     console.log(sortingvalue);
+    //  const {searchParams}= new URL(request.url)
+    //  const sortingvalue = searchParams.get("sort")
+    //  console.log(sortingvalue);
      
-     const data= await usermodel.find().sort({"name":Number(sortingvalue)})
+     const data= await usermodel.find()
+    //  sort({"name":Number(sortingvalue)})
       
 
     return NextResponse.json({message:"db connected successfully",data})
