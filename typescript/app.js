@@ -26,3 +26,38 @@ if (typeof g === "string") {
 else {
     console.log("anu");
 }
+function userinfo(obj) {
+    obj.name = "ali";
+    // obj.email="fddffddf"
+    // obj.age=55
+    console.log(obj);
+}
+userinfo({ name: "dd", email: "eee", age: 544, gender: 'male' });
+// class userdata {
+//     "name"="mukul";
+//     "age"=23;
+//     "dpt"="cs"
+// }
+// let u1 = new userdata()
+class userdata {
+    name;
+    batch;
+    constructor(name, batch) {
+        this.name = name;
+        this.batch = batch;
+        if (!batch) {
+            this.batch = "none";
+        }
+    }
+}
+let u1 = new userdata("ali", "");
+console.log(u1);
+class home {
+    size;
+    constructor(size) {
+        this.size = size;
+        this.size = size;
+    }
+}
+let h1 = new home("240*260");
+console.log(h1);
