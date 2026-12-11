@@ -5,7 +5,7 @@ const Cart = () => {
     const [cart,setCard]=useState(false)
   return (
     <div>
-        <button className='' onClick={()=>setCard(true)}>
+        <button className='' onClick={()=>setCard(!cart)}>
             {
                 cart?"added": "add to card"
             }

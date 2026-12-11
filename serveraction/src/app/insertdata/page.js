@@ -1,40 +1,16 @@
-// "use client"
-import React from 'react'
-import usermodel from '../database/model/user'
-import dbconnect from '../database/dbconnection'
+"use client"
+import React, { useActionState } from 'react'
+
+import { reguser } from '../action/serveraction'
 
 const page = () => {
 
-    async function reguser(formData) {
-        "use server"
-       await dbconnect()
-        const name = formData.get("name")
-        const age = formData.get("age")
-        const contact = formData.get("contact")
-        // console.log("name",name);
-        
-        if(!name || !age || !contact){
-            console.log("all feild require");
-
-            return {message:" all feild require"}
-            
-        }else{
-                console.log(formData);
-             const  data= await usermodel.create({
-                    name,age,contact
-                })
-                console.log(data);
-                
-        return { message:"form submitted"}
-        }
-        
-        
-    }
+    let [state ,formAction, isPending]= useActionState(reguser,{})
 
   return (
     <>
     <div>
-        <form action={reguser}>
+        <form action={formAction}>
                 <label> name</label>
                 <input type='text' name='name' className='border-2 bg-amber-100 text-blue-400'/> <br/>
 
@@ -46,6 +22,8 @@ const page = () => {
 
                 <input type='submit' /> <br/>
         </form>
+
+        <h1>{state?.d}</h1>
     </div>
     </>
   )
